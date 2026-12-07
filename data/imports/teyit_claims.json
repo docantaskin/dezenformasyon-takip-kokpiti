@@ -1,0 +1,56 @@
+[
+  {
+    "source": "Teyit",
+    "title": "Kulak memesinde çizgi olması kalp krizi belirtisi mi?",
+    "claim": "Kulak memesindeki çizginin kalp krizi belirtisi olduğu iddia edildi.",
+    "result": "Karma",
+    "date": "2026-08-31",
+    "url": "https://teyit.org/analiz/kulak-memesinde-cizgi-olmasi-kalp-krizi-belirtisi-mi",
+    "tags": ["sağlık", "kalp krizi"]
+  },
+  {
+    "source": "Teyit",
+    "title": "Bir ders kitabında kedilere işkenceyi konu alan soru olduğu iddiası",
+    "claim": "Bir ders kitabında kedilere işkenceyi konu alan soru olduğu iddia edildi.",
+    "result": "Karma",
+    "date": "2019-01-11",
+    "url": "https://teyit.org/analiz/bir-ders-kitabinda-kedilere-iskenceyi-konu-alan-soru-oldugu-iddiasi",
+    "tags": ["eğitim", "ders kitabı"]
+  },
+  {
+    "source": "Teyit",
+    "title": "Videonun 24 Haziran gecesi İstanbul’da çekildiği iddiası",
+    "claim": "Bir videonun 24 Haziran seçimlerinde İstanbul’da havaya ateş açan insanları gösterdiği iddia edildi.",
+    "result": "Doğru",
+    "date": "2018-06-29",
+    "url": "https://teyit.org/analiz/videonun-24-haziran-gecesi-istanbulda-cekildigi-iddiasi",
+    "tags": ["video", "istanbul", "seçim"]
+  },
+  {
+    "source": "Teyit",
+    "title": "Ümraniye'deki bir camide Cuma hutbesi sırasında seçim propagandası yapıldığı iddiası",
+    "claim": "Ümraniye'deki bir camide Cuma hutbesi sırasında seçim propagandası yapıldığı iddia edildi.",
+    "result": "Karma",
+    "date": "2018-04-30",
+    "url": "https://teyit.org/analiz/umraniyedeki-bir-camide-cuma-hutbesi-sirasinda-secim-propagandasi-yapildigi-iddiasi",
+    "tags": ["seçim", "video", "din"]
+  },
+  {
+    "source": "Teyit",
+    "title": "A Haber'in Rahip Brunson 15 Temmuz'da İzmir'i savundu alt bandı kullandığı iddiası",
+    "claim": "A Haber'in Rahip Brunson'ın 15 Temmuz gecesi İzmir'i savunduğu yönünde alt bant kullandığı iddia edildi.",
+    "result": "Yanlış",
+    "date": "2018-10-15",
+    "url": "https://teyit.org/analiz/a-haberin-rahip-brunson-15-temmuzda-izmiri-savundu-alt-bandi-kullandigi-iddiasi",
+    "tags": ["medya", "görsel", "15 temmuz"]
+  },
+  {
+    "source": "Teyit",
+    "title": "Palandöken'de yapımı süren nikah sarayının 22 milyon TL maliyeti olduğu iddiası",
+    "claim": "Palandöken'de yapımı süren nikah sarayının 22 milyon TL maliyeti olduğu iddia edildi.",
+    "result": "Doğru",
+    "date": "2019-01-02",
+    "url": "https://teyit.org/analiz/palandokende-yapimi-suren-nikah-sarayinin-22-milyon-tl-maliyeti-oldugu-iddiasi",
+    "tags": ["ekonomi", "belediye", "erzurum"]
+  }
+]

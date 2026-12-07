@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dezenformasyon & Mutasyon Takip Kokpiti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=sync_v2">
+</head>
+
+<body>
+  <div class="app-layout">
+    <!-- Kurumsal Üst Bar -->
+    <header class="gov-header">
+      <div class="header-content">
+        <div class="brand-group">
+          <div class="brand-titles">
+            <span class="gov-sub">AÇIK KAYNAK · BAĞIMSIZ PROJE</span>
+            <h1 class="gov-main">Dezenformasyon Takip Kokpiti</h1>
+            <span class="system-tag">DÖNGÜSEL YALAN TAKİP KOKPİTİ</span>
+          </div>
+        </div>
+        <div class="header-badges">
+          <button id="theme-toggle-btn" class="badge-action-btn theme-toggle-btn" type="button"
+            title="Temayı Açık/Koyu Olarak Değiştir">
+            🌙 Koyu Tema
+          </button>
+          <span id="llm-status-badge" class="status-indicator online" title="Yapay Zeka Mantık Hakemi">
+            <span class="dot"></span> <span id="llm-status-text">Yapay Zekâ Hakemi</span>
+          </span>
+          <span class="status-indicator online">
+            <span class="dot"></span> <span id="db-total-count">18.448</span> Kayıt Hafızada
+          </span>
+          <button id="live-sync-btn" class="badge-action-btn sync-btn" type="button"
+            title="6 teyit kuruluşundan (Teyit.org, Malumatfuruş, Doğruluk Payı vb.) canlı veri eşitle">
+            <span id="sync-btn-icon" class="sync-icon">🔄</span> <span id="sync-btn-text">Canlı Eşitle</span>
+          </button>
+          <button id="toggle-archive-btn" class="badge-action-btn" type="button">
+            📂 Geçmiş İncelemeler (<span id="archive-count">0</span>)
+          </button>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Ana Taşıyıcı -->
+    <main class="main-container">
+      <!-- Canlı Sosyal Medya Erken Uyarı Radarı (Social Listening Radar) -->
+      <section class="radar-hero glass-card">
+        <div class="radar-header">
+          <div class="radar-title-box">
+            <div class="radar-pulse-indicator">
+              <span class="pulse-ring"></span>
+              <span class="pulse-core"></span>
+            </div>
+            <div>
+              <h2 class="radar-heading">Canlı Sosyal Medya Erken Uyarı Radarı</h2>
+              <p class="radar-subtitle">Sosyal medya trendleri taranıyor • Eski yalanların hortlatılmasını anında tespit eder</p>
+            </div>
+          </div>
+          <div class="radar-actions">
+            <button id="scan-now-btn" class="radar-btn scan-btn" type="button" title="Trend kanallarını canlı tara">
+              <span class="btn-icon">📡</span> Canlı Tara
+            </button>
+            <button id="clear-alerts-btn" class="radar-btn clear-btn" type="button" title="Aktif radar alarmlarını temizle">
+              <span class="btn-icon">🗑️</span> Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- Radar Görünüm Sekmeleri & Yatay Gezinme Kontrolleri -->
+        <div class="radar-view-tabs-row">
+          <div class="radar-view-tabs">
+            <button type="button" id="radar-tab-alerts" class="radar-tab-btn active">
+              🚨 Erken Uyarı Alarmları (<span id="radar-alerts-count">0</span>)
+            </button>
+            <button type="button" id="radar-tab-trends" class="radar-tab-btn">
+              📊 Canlı Türkiye 𝕏 Gündemi & İkili Takip (<span id="radar-trends-count">15</span>)
+            </button>
+          </div>
+          <div id="radar-carousel-controls" class="radar-carousel-controls">
+            <button type="button" id="radar-scroll-left" class="radar-scroll-arrow" title="Sola kaydır">‹</button>
+            <span class="radar-scroll-hint">Yana Kaydır</span>
+            <button type="button" id="radar-scroll-right" class="radar-scroll-arrow" title="Sağa kaydır">›</button>
+          </div>
+        </div>
+
+        <!-- 1. Görünüm: Radar Uyarı Kartları Şeridi -->
+        <div id="radar-alerts-track" class="radar-alerts-track">
+          <!-- Dinamik olarak JS ile beslenecek -->
+          <div class="radar-loading-hint">
+            <div class="spinner-small"></div>
+            <span>Sosyal medya dinleme radarı başlatılıyor...</span>
+          </div>
+        </div>
+
+        <!-- 2. Görünüm: Canlı Türkiye TT Listesi & İkili Takip Paneli -->
+        <div id="radar-trends-view" class="radar-trends-view" style="display: none;">
+          <div class="radar-loading-hint">
+            <div class="spinner-small"></div>
+            <span>Canlı X gündemi ve arşiv çapraz analizi yükleniyor...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sade ve Odaklı Arama Alanı -->
+      <section class="search-hero glass-card">
+        <form id="search-form" class="search-form">
+          <div class="search-bar-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="query" name="query" required minlength="3" autocomplete="off"
+              placeholder="İncelenecek iddiayı yazın (Örn: 'Bayraktar TB2 SİHA ihracatı durduruldu', 'Emekliye 25 bin TL ikramiye')...">
+            <button type="submit" id="search-btn" class="btn-primary">
+              Arşivi Tara
+            </button>
+          </div>
+
+          <!-- Kaynak Filtre Hapları -->
+          <div class="filters-bar">
+            <span class="filter-label">Kurum Filtresi:</span>
+            <div class="filter-chips">
+              <button type="button" class="filter-chip active" data-source="all">Tümü (<span id="filter-total-count">18.448</span>)</button>
+              <button type="button" class="filter-chip" data-source="dmm">CİB DMM</button>
+              <button type="button" class="filter-chip" data-source="aa">AA Teyit</button>
+              <button type="button" class="filter-chip" data-source="dogruluk">Doğruluk Payı</button>
+              <button type="button" class="filter-chip" data-source="teyit">Teyit.org</button>
+              <button type="button" class="filter-chip" data-source="malumatfurus">Malumatfuruş</button>
+              <button type="button" class="filter-chip" data-source="dogrula">Doğrula</button>
+            </div>
+
+            <!-- Hızlı Deneme Örnekleri -->
+            <div class="quick-examples-dropdown">
+              <select id="example-select">
+                <option value="" disabled selected>⚡ Hızlı Örnek Seçin...</option>
+                <option value="Deprem sonrası bölgedeki barajın çatladığı ve suyun şehre aktığı iddia edildi.">Afet /
+                  Baraj Yalanı</option>
+                <option value="Emeklilere bayramda 25 bin TL ek ödeme yapılacağı iddia edildi.">İkramiye / Rakam
+                  Mutasyonu</option>
+                <option value="Bayraktar TB2 SİHA ihracatı durduruldu iddiası">Savunma / SİHA İddiası</option>
+                <option value="Türkiye Doğu Akdenizdeki sondaj gemilerini geri çekti iddiası">Mavi Vatan / Sondaj
+                </option>
+                <option value="Down sendromlu modellere ait olduğu iddia edilen yapay zeka fotoları">Yapay Zeka Görseli
+                </option>
+                <option value="Kredi kartı aidatlarının e-Devletten iade edildiği iddiası">Oltalama / Dolandırıcılık
+                </option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <!-- Durum Çubuğu -->
+        <div id="search-status-bar" class="search-status-bar" style="display: none;">
+          <div class="spinner-small"></div>
+          <span id="search-status-text">Arşiv taranıyor...</span>
+        </div>
+      </section>
+
+
+      <!-- İki Sütunlu Sade Çalışma Masası -->
+      <div class="split-workbench">
+        <!-- Sol Sütun: Eşleşen Geçmiş Kayıtlar -->
+        <section class="results-column">
+          <div class="column-header">
+            <h3>Geçmiş Doğrulama Hafızası</h3>
+            <span id="results-count-badge" class="count-badge">0 Eşleşme</span>
+          </div>
+
+          <div id="results-container" class="cards-list">
+            <p class="empty-hint">Yukarıdaki arama çubuğuna bir iddia yazarak tarama yapın veya bir hızlı örnek seçin.
+            </p>
+          </div>
+        </section>
+
+        <!-- Sağ Sütun: Sekmeli Mutasyon & Bülten Masası -->
+        <section class="analysis-column">
+          <div class="column-header">
+            <h3>Analiz Masası</h3>
+            <span id="selected-claim-badge" class="badge-status">Vaka Bekleniyor</span>
+          </div>
+
+          <!-- Boş Durum -->
+          <div id="empty-workbench" class="empty-workbench-card glass-card">
+            <div class="empty-icon">📌</div>
+            <h4>İnceleme İçin Kayıt Seçin</h4>
+            <p>Sol taraftaki sonuçlardan bir geçmiş iddiaya tıklayın. Sistem otomatik olarak <strong>fark
+                analizini</strong> çıkaracak ve <strong>resmi bülten taslağını</strong> hazırlayacaktır.</p>
+          </div>
+
+          <!-- Aktif Sekmeli Analiz Kartı (Başlangıçta kesinlikle gizli) -->
+          <div id="active-analysis-panel" class="analysis-panel glass-card" style="display: none;">
+            <!-- Özet Teşhis Başlığı -->
+            <div class="diagnosis-banner">
+              <div class="diag-info">
+                <span class="diag-tag">TEŞHİS EDİLEN KALIP</span>
+                <h4 id="mutation-type-label">Parametrik Mutasyon</h4>
+                <p id="mutation-summary-text" class="diag-summary"></p>
+              </div>
+              <div class="diag-badges">
+                <span id="mutation-severity-badge" class="severity-pill medium">Orta Mutasyon</span>
+
+                <span class="score-pill">Eşleşme: <strong id="mutation-sim-score">%85</strong></span>
+              </div>
+            </div>
+
+            <!-- Yapay Zekâ Mantık Hakemi Karar Kutusu (LLM Reranker) -->
+            <div id="workbench-ai-box" class="workbench-ai-box" style="display: none;">
+              <div class="ai-box-icon-col">
+                <span id="workbench-ai-icon" class="ai-box-avatar">🤖</span>
+              </div>
+              <div class="ai-box-body">
+                <div class="ai-box-header">
+                  <span id="workbench-ai-title" class="ai-box-model-tag">Yapay Zekâ Mantık Hakemi</span>
+                  <span id="workbench-ai-status-pill" class="ai-box-verdict-pill pill-analyzing">Değerlendiriliyor...</span>
+                </div>
+                <p id="workbench-ai-reasoning" class="ai-box-desc">İddianın kurgusal mantığı ve aktörleri arşiv kaydıyla derinlemesine karşılaştırılıyor...</p>
+              </div>
+            </div>
+
+            <!-- Sekme Butonları -->
+            <div class="panel-tabs">
+
+              <button type="button" class="tab-btn active" data-tab="tab-diff">
+                📊 Mutasyon & Kıyaslama
+              </button>
+              <button type="button" class="tab-btn" data-tab="tab-bulletin">
+                📝 Tekzip Taslağı
+              </button>
+            </div>
+
+            <!-- 1. SEKME: Mutasyon ve Kıyaslama -->
+            <div id="tab-diff" class="tab-content active">
+              <!-- Yan Yana Metinler -->
+              <div class="diff-grid">
+                <div class="diff-card past">
+                  <div class="diff-card-header">
+                    <span>📜 GEÇMİŞ ARŞİV KAYDI</span>
+                    <span id="past-source-tag" class="source-pill">DMM</span>
+                  </div>
+                  <p id="past-claim-display" class="diff-body"></p>
+                  <div class="diff-card-footer">
+                    <span>Sonuç: <strong id="past-result-tag" class="text-danger">Dezenformasyon</strong></span>
+                  </div>
+                </div>
+
+                <div class="diff-card current">
+                  <div class="diff-card-header">
+                    <span>🚨 YENİ İDDİA</span>
+                    <span class="source-pill current">İncelenen</span>
+                  </div>
+                  <p id="current-claim-display" class="diff-body"></p>
+                  <div class="diff-card-footer">
+                    <span>Durum: <strong class="text-warning">İnceleme Altında</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Değişen Parametreler Tablosu -->
+              <div id="parameter-changes-section" class="sub-section">
+                <h5>Saptanan Değişken Farkları</h5>
+                <table class="compact-table">
+                  <thead>
+                    <tr>
+                      <th>Değişken Türü</th>
+                      <th>Eski Değer</th>
+                      <th>Yeni Değer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="param-table-body"></tbody>
+                </table>
+              </div>
+
+              <!-- Taktikler -->
+              <div class="sub-section">
+                <h5>Tespit Edilen Manipülasyon Taktikleri</h5>
+                <div id="tactics-container" class="chips-wrap"></div>
+              </div>
+            </div>
+
+            <!-- 2. SEKME: Tekzip Taslağı -->
+            <div id="tab-bulletin" class="tab-content">
+              <div class="bulletin-actions-bar">
+                <span>Dağıtıma ve Paylaşıma Hazır Metin</span>
+                <button type="button" id="copy-bulletin-btn" class="btn-action">
+                  📋 Panoya Kopyala
+                </button>
+              </div>
+
+              <div class="analyst-field">
+                <label for="analyst-note-input">Analist Notu (Opsiyonel):</label>
+                <input type="text" id="analyst-note-input" placeholder="Bültene eklenecek kurumsal not...">
+              </div>
+
+              <div class="bulletin-text-box">
+                <pre id="bulletin-preview-text"></pre>
+              </div>
+
+              <div class="save-case-row">
+                <button type="button" id="save-case-btn" class="btn-secondary">
+                  💾 İncelemeyi Arşive Kaydet
+                </button>
+                <span id="case-save-status" class="status-tip"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Katlanabilir Geçmiş İncelemeler Çekmecesi -->
+      <section id="archive-drawer" class="archive-drawer glass-card" style="display: none;">
+        <div class="drawer-header">
+
+          <h3>Geçmiş Vaka İncelemeleri Arşivi</h3>
+          <button type="button" id="close-drawer-btn" class="btn-close">✕ Kapat</button>
+        </div>
+        <div id="recent-cases-table" class="recent-cases-grid">
+          <p class="empty-hint">Kayıtlar yükleniyor...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Kurumsal Alt Bilgi -->
+    <footer class="gov-footer">
+      <div class="footer-content">
+        <span>Bağımsız açık kaynak proje · Herhangi bir kurumla bağlantısı yoktur</span>
+        <span class="footer-info"><span id="footer-db-count">18.448</span> Kayıtlı Doğrulama Hafızası · 768-d MPNet Semantik Motor</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js?v=sync_v2"></script>
+</body>
+
+</html>

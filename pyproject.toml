@@ -1,0 +1,5 @@
+[tool.pyrefly]
+python-interpreter-path = ".venv/bin/python"
+search-paths = [".", "src"]
+preset = "off"
+disable-type-errors-in-ide = true

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.DS_Store
+.vscode/
+.pytest_cache/
+tests/
+tanitim_videosu.mp4
+tanitim_seslendirmesi_emel.mp3
+scripts/recordings_temp/
+*.log

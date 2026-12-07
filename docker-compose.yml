@@ -1,0 +1,28 @@
+services:
+  kokpit:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dezenformasyon-takip-kokpiti
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Kodları ve veritabanını ana makineden canlı bağlar (git pull yapıldığında anında güncellenir)
+      - ./data:/app/data
+      - ./src:/app/src
+      - ./static:/app/static
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/llm/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  hf_cache:
+
